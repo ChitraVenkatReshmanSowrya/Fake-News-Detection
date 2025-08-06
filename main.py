@@ -6,13 +6,13 @@ from sklearn.model_selection import train_test_split
 from torch.utils.data import TensorDataset, DataLoader 
 from sklearn.metrics import precision_score, recall_score, f1_score, confusion_matrix 
 
-from scripts.preprocess_data import preprocess_data
-from scripts.extract_relationships import build_knowledge_graph
-from scripts.community_leaders import get_communities
-from scripts.sentiment_analysis import analyze_sentiment_by_cluster
-from scripts.graph_data_prep import networkx_to_pyg_data
-from scripts.get_bert_embeddings import get_bert_article_embeddings
-from scripts.hybrid_model import HybridFakeNewsClassifier, GNNModel
+from .../.preprocess_data import preprocess_data
+from .../.extract_relationships import build_knowledge_graph
+from .../.community_leaders import get_communities
+from .../.sentiment_analysis import analyze_sentiment_by_cluster
+from .../.graph_data_prep import networkx_to_pyg_data
+from .../.get_bert_embeddings import get_bert_article_embeddings
+from .../.hybrid_model import HybridFakeNewsClassifier, GNNModel
 
 
 try:
@@ -37,7 +37,7 @@ if __name__ == "__main__":
     
     print("\n--- Step 1: Loading & Preprocessing Labeled Data ---")
     print(f"Using Learning Rate: {learning_rate}, Dropout Rate: {dropout_rate}, Epochs: {num_epochs}, Batch Size: {batch_size}") 
-    df_fake, _ = preprocess_data('C:/project/project_news/data/gossipcop_fake.csv')
+    df_fake, _ = preprocess_data('..../gossipcop_fake.csv')
     if df_fake is None:
         print("Failed to load fake news data. Exiting.")
         exit()
@@ -45,7 +45,7 @@ if __name__ == "__main__":
 
     # Load Real News Data
     print("Loading real news data (gossipcop-real.csv)...")
-    df_real, _ = preprocess_data('C:/project/project_news/data/gossipcop_real.csv')
+    df_real, _ = preprocess_data('..../gossipcop_real.csv')
     if df_real is None:
         print("Failed to load real news data. Exiting.")
         exit()
@@ -290,3 +290,4 @@ if __name__ == "__main__":
     print("  [[True Negatives  False Positives]")
     print("   [False Negatives True Positives]]")
     print("\nPipeline finished successfully!")
+
